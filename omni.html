@@ -47,7 +47,7 @@ html{scroll-behavior:smooth}
 <div class="v-m">
 <div style="width: 100%; font-family: Manrope, system-ui, sans-serif; color: #efe6d4; background: #0e0d0b; position: relative">
 
-<header style="position: sticky; top: 0; z-index: 5; background: #0e0d0b; border-bottom: 1px solid #2c2720; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px">
+<header style="position: sticky; top: 0; z-index: 22; background: #0e0d0b; border-bottom: 1px solid #2c2720; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px">
 <a href="#m-top" aria-label="Omni Cigar Lounge home" style="display: flex; flex-direction: column; text-decoration: none; color: #efe6d4; line-height: 1">
 <span style="font-family: Italiana, serif; font-size: 28px; letter-spacing: 0.3em">OMNI</span>
 <span style="font-size: 9px; letter-spacing: 0.4em; color: #c29a5b; margin-top: 5px">CIGAR LOUNGE</span>
@@ -57,7 +57,8 @@ html{scroll-behavior:smooth}
 </button>
 </header>
 <div data-menu hidden>
-<nav aria-label="Main" style="position: sticky; top: 69px; z-index: 4; background: #17140f; border-bottom: 1px solid #2c2720; display: flex; flex-direction: column; padding: 8px 16px 16px">
+<div data-menu-backdrop aria-hidden="true" style="position: fixed; inset: 0; z-index: 20; background: rgba(12, 9, 6, 0.55); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px)"></div>
+<nav data-menu-panel aria-label="Main" style="position: fixed; top: 69px; left: 0; right: 0; z-index: 21; max-height: calc(100vh - 69px); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25); background: #17140f; border-bottom: 1px solid #2c2720; display: flex; flex-direction: column; padding: 8px 16px 16px">
 <a href="#m-ritual" style="color: #efe6d4; text-decoration: none; padding: 13px 0; font-size: 16px; border-bottom: 1px solid #2c2720">Your first visit</a>
 <a href="#m-gallery" style="color: #efe6d4; text-decoration: none; padding: 13px 0; font-size: 16px; border-bottom: 1px solid #2c2720">The lounge</a>
 <a href="#m-reviews" style="color: #efe6d4; text-decoration: none; padding: 13px 0; font-size: 16px; border-bottom: 1px solid #2c2720">Reviews</a>
@@ -297,11 +298,29 @@ html{scroll-behavior:smooth}
   var visible = function (el) { return !!(el && el.getClientRects().length); };
 
   // Phone menu
+  // Phone menu: floats under the header wherever you are, over a dark blurred backdrop,
+  // and the page can't scroll while it's open.
   document.querySelectorAll('[data-menu-toggle]').forEach(function (btn) {
-    var nav = btn.closest('.v-m').querySelector('[data-menu]');
-    var set = function (open) { nav.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
-    btn.addEventListener('click', function () { set(nav.hidden); });
-    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    var root = btn.closest('.v-m'), menu = root.querySelector('[data-menu]');
+    var header = btn.closest('header'), panel = menu.querySelector('[data-menu-panel]');
+    var backdrop = menu.querySelector('[data-menu-backdrop]'), H = document.documentElement;
+    var set = function (open) {
+      if (open) {
+        var top = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+        panel.style.top = top + 'px';
+        panel.style.maxHeight = 'calc(100vh - ' + top + 'px)';
+      }
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      H.style.overflow = open ? 'hidden' : '';
+    };
+    btn.addEventListener('click', function () { set(menu.hidden); });
+    backdrop.addEventListener('click', function () { set(false); });
+    backdrop.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+    panel.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+    window.addEventListener('resize', function () { if (!menu.hidden && !root.getClientRects().length) set(false); });
   });
 
   // Load the hero video only in the layout that is showing
