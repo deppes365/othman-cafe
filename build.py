@@ -61,11 +61,29 @@ SCRIPT = r'''
   var visible = function (el) { return !!(el && el.getClientRects().length); };
 
   // Phone menu
+  // Phone menu: floats under the header wherever you are, over a dark blurred backdrop,
+  // and the page can't scroll while it's open.
   document.querySelectorAll('[data-menu-toggle]').forEach(function (btn) {
-    var nav = btn.closest('.v-m').querySelector('[data-menu]');
-    var set = function (open) { nav.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
-    btn.addEventListener('click', function () { set(nav.hidden); });
-    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    var root = btn.closest('.v-m'), menu = root.querySelector('[data-menu]');
+    var header = btn.closest('header'), panel = menu.querySelector('[data-menu-panel]');
+    var backdrop = menu.querySelector('[data-menu-backdrop]'), H = document.documentElement;
+    var set = function (open) {
+      if (open) {
+        var top = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+        panel.style.top = top + 'px';
+        panel.style.maxHeight = 'calc(100vh - ' + top + 'px)';
+      }
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      H.style.overflow = open ? 'hidden' : '';
+    };
+    btn.addEventListener('click', function () { set(menu.hidden); });
+    backdrop.addEventListener('click', function () { set(false); });
+    backdrop.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+    panel.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+    window.addEventListener('resize', function () { if (!menu.hidden && !root.getClientRects().length) set(false); });
   });
 
   // Load the hero video only in the layout that is showing

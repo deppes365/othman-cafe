@@ -27,7 +27,7 @@ article{overflow:hidden}
 
 <div style="background: {{accent}}; color: #fbf6ea; font-size: 13px; text-align: center; padding: 9px 16px; line-height: 1.4">Opening week: <strong>[GRAND OPENING OFFER]</strong></div>
 
-<header style="position: sticky; top: 0; z-index: 5; background: #f6f0e3; border-bottom: 1px solid #e3d6bb; display: flex; align-items: center; justify-content: space-between; padding: 10px 16px">
+<header style="position: sticky; top: 0; z-index: 22; background: #f6f0e3; border-bottom: 1px solid #e3d6bb; display: flex; align-items: center; justify-content: space-between; padding: 10px 16px">
 <a href="#top" aria-label="Othman Cafe home" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
 <div style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid {{accent}}; display: flex; align-items: center; justify-content: center; font-family: Yellowtail, cursive; font-size: 13px; color: {{accent}}">Othman</div>
 <div style="display: flex; flex-direction: column; line-height: 1">
@@ -40,7 +40,8 @@ article{overflow:hidden}
 </button>
 </header>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
-<nav aria-label="Main" style="position: sticky; top: 65px; z-index: 4; background: #fffaf0; border-bottom: 1px solid #e3d6bb; display: flex; flex-direction: column; padding: 8px 16px 16px">
+<div data-menu-backdrop onClick="{{toggleMenu}}" aria-hidden="true" style="position: fixed; inset: 0; z-index: 20; background: rgba(12, 9, 6, 0.55); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px)"></div>
+<nav data-menu-panel aria-label="Main" style="position: fixed; top: 65px; left: 0; right: 0; z-index: 21; max-height: calc(100vh - 65px); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25); background: #fffaf0; border-bottom: 1px solid #e3d6bb; display: flex; flex-direction: column; padding: 8px 16px 16px">
 <a href="#menu" onClick="{{toggleMenu}}" style="color: #2b1f17; text-decoration: none; padding: 13px 0; font-size: 17px; border-bottom: 1px solid #eee3cc">Menu</a>
 <a href="#process" onClick="{{toggleMenu}}" style="color: #2b1f17; text-decoration: none; padding: 13px 0; font-size: 17px; border-bottom: 1px solid #eee3cc">How we make it</a>
 <a href="#gallery" onClick="{{toggleMenu}}" style="color: #2b1f17; text-decoration: none; padding: 13px 0; font-size: 17px; border-bottom: 1px solid #eee3cc">Gallery</a>
