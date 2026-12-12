@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Omni Cigar Lounge — Richmond, VA</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&amp;family=Cormorant+Garamond:ital,wght@1,500&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0e0d0b}
+a{color:#c29a5b}a:hover{color:#e0bd84}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+@media (max-width:700px){.wrap{padding:0 20px}.hide-sm{display:none !important}}
+html.anim-on .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity 1s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1)}
+html.anim-on .rv.in{opacity:1;transform:none}
+a,button{transition:color .4s ease,background-color .4s ease,border-color .4s ease,opacity .4s ease,transform .5s cubic-bezier(.22,.61,.36,1)}
+a[style*="999px"]:hover,a[style*="letter-spacing: 0.12em"]:hover,button:hover{transform:translateY(-2px)}
+article img{transition:transform 1.4s cubic-bezier(.22,.61,.36,1)}
+article:hover img{transform:scale(1.03)}
+article{overflow:hidden}
+@media (prefers-reduced-motion:reduce){html.anim-on .rv{opacity:1;transform:none;transition:none}a,button,article img{transition:none}a:hover,button:hover,article:hover img{transform:none}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:scroll()){
+[data-px="video"]{animation:px-v linear both;animation-timeline:scroll(root);animation-range:0px 900px}
+[data-px="copy"]{animation:px-c linear both;animation-timeline:scroll(root);animation-range:0px 640px}
+@keyframes px-v{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(0,405px,0) scale(1.06)}}
+@keyframes px-c{from{transform:translate3d(0,0,0);opacity:1}to{transform:translate3d(0,-77px,0);opacity:0}}
+}}
+</style>
+</helmet>
+<div style="font-family: Manrope, system-ui, sans-serif; color: #efe6d4; background: #0e0d0b; min-height: 100vh">
+
+<header class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 22px; padding-bottom: 22px; border-bottom: 1px solid #2c2720">
+<a href="#top" aria-label="Omni Cigar Lounge home" style="display: flex; flex-direction: column; text-decoration: none; color: #efe6d4; line-height: 1">
+<span style="font-family: Italiana, serif; font-size: 36px; letter-spacing: 0.32em">OMNI</span>
+<span style="font-size: 10px; letter-spacing: 0.42em; color: {{brass}}; margin-top: 6px">CIGAR LOUNGE</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 14px; letter-spacing: 0.06em">
+<a class="hide-sm" href="#ritual" style="color: #efe6d4; text-decoration: none">Your first visit</a>
+<a class="hide-sm" href="#gallery" style="color: #efe6d4; text-decoration: none">The lounge</a>
+<a class="hide-sm" href="#reviews" style="color: #efe6d4; text-decoration: none">Reviews</a>
+<a href="Main.dc.html" style="color: #efe6d4; text-decoration: none; border-bottom: 1px solid #efe6d4">← Othman Cafe &amp; Grill</a>
+<a href="#visit" style="border: 1px solid {{brass}}; color: {{brass}}; text-decoration: none; padding: 12px 22px; font-weight: 600; letter-spacing: 0.1em">GET DIRECTIONS</a>
+</nav>
+</header>
+
+<section id="top" ref="{{ heroRef }}" data-px="hero" style="position: relative; background: #0e0d0b; min-height: 720px; display: flex; align-items: flex-end; overflow: hidden">
+<video ref="{{ videoRef }}" data-px="video" src="/_blob/2a78e279b3db5aa7038e7b1d976042ff" poster="/_blob/cf9966086d0f608b69c9f1524244a2b7" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; transform: scale(1.06); object-fit: cover; object-position: center center; background: #2a221b"></video>
+<div style="position: absolute; inset: 0; background: rgba(10, 9, 7, 0.42); pointer-events: none"></div>
+<div ref="{{ copyRef }}" data-px="copy" class="wrap" style="position: relative; width: 100%; padding-top: 120px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 24px">
+<span style="font-size: 12px; letter-spacing: 0.4em; color: {{brass}}">INSIDE OTHMAN CAFE &amp; GRILL · RICHMOND</span>
+<h1 style="margin: 0; font-family: Italiana, serif; font-weight: 400; font-size: clamp(52px, 8vw, 112px); line-height: 0.98; letter-spacing: 0.02em; max-width: 900px">Slow down.<br>Light up.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; max-width: 560px; color: #d6ccba">A quiet room for a good cigar, a strong coffee and long conversation, steps from the grill.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<a href="#visit" style="background: {{brass}}; color: #0e0d0b; text-decoration: none; padding: 18px 34px; font-weight: 600; letter-spacing: 0.12em; font-size: 15px">GET DIRECTIONS</a>
+<span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: #efe6d4">Opening week: [LOUNGE OPENING OFFER]</span>
+</div>
+<span style="font-size: 13px; color: #a89f90">21+ with valid ID</span>
+</div>
+</section>
+
+<section id="ritual" style="padding: 104px 0; border-bottom: 1px solid #2c2720">
+<div class="wrap">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 56px">
+<div>
+<span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; color: {{brass}}">The ritual</span>
+<h2 style="margin: 6px 0 0; font-family: Italiana, serif; font-weight: 400; font-size: clamp(36px, 4.4vw, 58px); letter-spacing: 0.03em">Your first visit</h2>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #a89f90; max-width: 400px">New to cigars or a regular somewhere else, we'll have you settled in within minutes.</p>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: #2c2720; border: 1px solid #2c2720">
+<li style="background: #0e0d0b; padding: 36px 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: Italiana, serif; font-size: 44px; color: {{brass}}">I</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0.04em">Walk the humidor</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a89f90">Browse our walk-in humidor of [NUMBER] hand-picked cigars.</p>
+</li>
+<li style="background: #0e0d0b; padding: 36px 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: Italiana, serif; font-size: 44px; color: {{brass}}">II</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0.04em">Get matched</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a89f90">Tell us mild, medium or full. Staff pick one to fit your taste and your time.</p>
+</li>
+<li style="background: #0e0d0b; padding: 36px 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: Italiana, serif; font-size: 44px; color: {{brass}}">III</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0.04em">Pair it</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a89f90">Espresso, Turkish coffee or tea from Othman's bar, brought to your chair.</p>
+</li>
+<li style="background: #0e0d0b; padding: 36px 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: Italiana, serif; font-size: 44px; color: {{brass}}">IV</span>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0.04em">Settle in</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #a89f90">Leather chairs, low light and ventilation that keeps the room clean.</p>
+</li>
+</ol>
+</div>
+</section>
+
+<section id="gallery" class="wrap" style="padding-top: 104px; padding-bottom: 104px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 40px">
+<div>
+<span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; color: {{brass}}">A look inside</span>
+<h2 style="margin: 6px 0 0; font-family: Italiana, serif; font-weight: 400; font-size: clamp(36px, 4.4vw, 58px); letter-spacing: 0.03em">The lounge</h2>
+</div>
+<a href="https://www.instagram.com/othmancafe_/" style="font-size: 14px; letter-spacing: 0.1em; font-weight: 600">FOLLOW @othmancafe_ →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px">
+<img src="/_blob/17a06d0d08f34f748499f19e7d5b8bbe" alt="Omni's humidor room with floor-to-ceiling cedar shelves of cigar boxes, honeycomb racks and humidor cabinets" style="display: block; width: 100%; aspect-ratio: 3 / 4; background: #241e18; object-fit: cover; object-position: 35% center">
+<div style="display: grid; gap: 14px">
+<img src="/_blob/b8c81981ad4882bd439b935f72a416bd" alt="Cigar on a stone rest beside Turkish coffee, water, Turkish delight, matches and a brass cutter on a slate board" style="display: block; width: 100%; aspect-ratio: 4 / 3; background: #2a221b; object-fit: cover; object-position: 50% 55%">
+<img src="/_blob/cb69b3e1cacd332df88c12ab747cc3ba" alt="Two tufted black leather armchairs around a small table with a cigar in a crystal ashtray, wood-paneled walls and a fireplace" style="display: block; width: 100%; aspect-ratio: 4 / 3; background: #1f1a15; object-fit: cover; object-position: 50% 55%">
+</div>
+<div style="display: grid; gap: 14px">
+<img src="/_blob/d7d162a3a250249fe07515be9ff0bffa" alt="Hands trimming a cigar with a steel double-blade cutter over an open cigar box" style="display: block; width: 100%; aspect-ratio: 4 / 3; background: #1f1a15; object-fit: cover; object-position: 50% 50%">
+<img src="/_blob/40fe6c51b3ad6bc1166a88628a70b643" alt="Guests relaxing with cigars in leather armchairs and sofas in a low-lit lounge with a glass-walled humidor" style="display: block; width: 100%; aspect-ratio: 4 / 3; background: #2a221b; object-fit: cover; object-position: 45% 55%">
+</div>
+</div>
+</section>
+
+<section id="reviews" style="background: #17140f; border-top: 1px solid #2c2720; border-bottom: 1px solid #2c2720; padding: 96px 0">
+<div class="wrap">
+<div style="text-align: center; margin-bottom: 48px">
+<span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; color: {{brass}}">From the chairs</span>
+<h2 style="margin: 6px 0 8px; font-family: Italiana, serif; font-weight: 400; font-size: clamp(36px, 4.4vw, 58px); letter-spacing: 0.03em">5 stars on Google</h2>
+<p style="margin: 0; font-size: 14px; color: #a89f90">Add real reviews after opening week</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<figure style="margin: 0; background: #0e0d0b; border: 1px solid #3a3229; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<div role="img" aria-label="5 out of 5 stars" style="color: {{brass}}; letter-spacing: 4px">★★★★★</div>
+<blockquote style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; line-height: 1.45">“[GUEST REVIEW]”</blockquote>
+<figcaption style="font-size: 13px; letter-spacing: 0.12em; color: #a89f90">[GUEST NAME] · GOOGLE</figcaption>
+</figure>
+<figure style="margin: 0; background: #0e0d0b; border: 1px solid #3a3229; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<div role="img" aria-label="5 out of 5 stars" style="color: {{brass}}; letter-spacing: 4px">★★★★★</div>
+<blockquote style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; line-height: 1.45">“[GUEST REVIEW]”</blockquote>
+<figcaption style="font-size: 13px; letter-spacing: 0.12em; color: #a89f90">[GUEST NAME] · GOOGLE</figcaption>
+</figure>
+<figure style="margin: 0; background: #0e0d0b; border: 1px solid #3a3229; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<div role="img" aria-label="5 out of 5 stars" style="color: {{brass}}; letter-spacing: 4px">★★★★★</div>
+<blockquote style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; line-height: 1.45">“[GUEST REVIEW]”</blockquote>
+<figcaption style="font-size: 13px; letter-spacing: 0.12em; color: #a89f90">[GUEST NAME] · YELP</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="visit" style="padding: 104px 0">
+<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span style="font-size: 12px; letter-spacing: 0.4em; color: {{brass}}">OPENING THIS HOLIDAY SEASON</span>
+<h2 style="margin: 0; font-family: Italiana, serif; font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1.02; letter-spacing: 0.02em">Your chair is waiting</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #d6ccba">Visit opening week for <strong style="color: #efe6d4">[LOUNGE OPENING OFFER]</strong>.</p>
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; font-size: 15px">
+<dt style="color: {{brass}}; letter-spacing: 0.1em; font-weight: 600">ADDRESS</dt><dd style="margin: 0">8004 Midlothian Turnpike, Richmond, VA 23235 (inside Othman Cafe &amp; Grill)</dd>
+<dt style="color: {{brass}}; letter-spacing: 0.1em; font-weight: 600">HOURS</dt><dd style="margin: 0">[DAYS] · [LOUNGE HOURS]</dd>
+<dt style="color: {{brass}}; letter-spacing: 0.1em; font-weight: 600">ENTRY</dt><dd style="margin: 0">21+ with valid ID</dd>
+</dl>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=37.4986343,-77.5436348" style="background: {{brass}}; color: #0e0d0b; text-decoration: none; padding: 18px 34px; font-weight: 600; letter-spacing: 0.12em; font-size: 15px">GET DIRECTIONS</a>
+<a href="Main.dc.html" style="font-size: 15px; font-weight: 600; padding: 18px 8px">See the cafe menu →</a>
+</div>
+</div>
+<a href="https://www.google.com/maps/place/Othman+Cafe+and+Grill/@37.4986343,-77.5436348,17z" style="width: 100%; aspect-ratio: 4 / 3; box-sizing: border-box; background: #17140f; border: 1px solid #3a3229; color: #efe6d4; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 32px; text-align: center"><span style="width: 56px; height: 56px; border: 1px solid {{brass}}; color: {{brass}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span><span style="font-family: Italiana, serif; font-size: 26px; letter-spacing: 0.24em">OMNI CIGAR LOUNGE</span><span style="font-size: 15px; color: #a89f90">Inside Othman Cafe &amp; Grill · 8004 Midlothian Turnpike, Richmond, VA 23235</span><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; color: {{brass}}">OPEN IN GOOGLE MAPS →</span></a>
+</div>
+</section>
+
+<footer class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; font-size: 13px; color: #a89f90; border-top: 1px solid #2c2720">
+<span>© 2026 Omni Cigar Lounge at Othman Cafe &amp; Grill · Richmond, Virginia</span>
+<span>Tobacco products are for adults 21+</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"brass":{"editor":"color","default":"#c29a5b","options":["#c29a5b","#b88a4a","#d4b483"]},"$preview":{"width":1440,"height":3800}}'>
+class Component extends DCLogic {
+setupReveal() {
+if (this._revealOn || !('IntersectionObserver' in window)) return;
+this._revealOn = true;
+const doc = document;
+const marks = [];
+const add = (el, d) => { if (el && !el.classList.contains('rv')) { el.classList.add('rv'); el.style.transitionDelay = (d || 0) + 'ms'; marks.push(el); } };
+doc.querySelectorAll('h1').forEach((h) => { let el = h.previousElementSibling, i = 0; if (el) add(el, 0); add(h, 90); el = h.nextElementSibling; i = 2; while (el) { add(el, i * 90); el = el.nextElementSibling; i++; } });
+doc.querySelectorAll('section h2').forEach((h) => { add(h.previousElementSibling, 0); add(h, 90); add(h.nextElementSibling, 180); });
+const groups = 'article, figure, ol > li, section img, section dl, section form, section a[href*="maps/place"]';
+doc.querySelectorAll(groups).forEach((el) => { if (el.closest('article, figure')!==el && el.closest('article, figure')) return; const sib = Array.prototype.indexOf.call(el.parentNode.children, el); add(el, Math.min(sib, 5) * 110); });
+doc.documentElement.classList.add('anim-on');
+this._io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); this._io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+marks.forEach((el) => this._io.observe(el));
+}
+
+componentDidMount() {
+this.setupReveal();
+this._reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()') && document.documentElement.scrollHeight > window.innerHeight + 50) { this._onScroll = () => {}; return; }
+this._tick = () => {
+this._raf = 0;
+const hero = this._hero;
+if (!hero || this._reduce) return;
+const top = hero.getBoundingClientRect().top;
+const s = Math.max(0, -top);
+const h = hero.offsetHeight || 1;
+if (this._video) this._video.style.transform = 'translate3d(0,' + (s * 0.45).toFixed(1) + 'px,0) scale(1.06)';
+if (this._copy) {
+this._copy.style.transform = 'translate3d(0,' + (s * -0.12).toFixed(1) + 'px,0)';
+this._copy.style.opacity = String(Math.max(0, 1 - s / (h * 0.85)));
+}
+};
+this._onScroll = () => { if (!this._raf) this._raf = requestAnimationFrame(this._tick); };
+window.addEventListener('scroll', this._onScroll, { passive: true, capture: true });
+window.addEventListener('resize', this._onScroll, { passive: true });
+this._onScroll();
+}
+componentWillUnmount() {
+window.removeEventListener('scroll', this._onScroll, { capture: true });
+window.removeEventListener('resize', this._onScroll);
+if (this._raf) cancelAnimationFrame(this._raf);
+}
+parallaxRefs() {
+if (!this._refs) this._refs = {
+heroRef: (el) => { this._hero = el; },
+videoRef: (el) => { this._video = el; },
+copyRef: (el) => { this._copy = el; }
+};
+return this._refs;
+}
+
+renderVals() {
+return Object.assign({ brass: this.props.brass ?? '#c29a5b' }, this.parallaxRefs());
+}
+}
+</script>
+</body>
+</html>
