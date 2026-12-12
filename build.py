@@ -109,6 +109,24 @@ SCRIPT = r'''
     tick();
   }
 
+  // Opening-date signup: send to FormSubmit, which emails each signup to the cafe
+  document.querySelectorAll('form[data-signup]').forEach(function (form) {
+    var status = form.querySelector('[data-signup-status]');
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      var data = {}; new FormData(form).forEach(function (v, k) { data[k] = v; });
+      if (data._honey) return;
+      btn.disabled = true; status.textContent = 'Sending…';
+      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data)
+      }).then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'failed'); }); })
+        .then(function () { form.reset(); status.textContent = "Thanks! We'll email you the opening date."; })
+        .catch(function () { status.textContent = 'Something went wrong. Please try again, or email othmancaferva@gmail.com.'; })
+        .then(function () { btn.disabled = false; });
+    });
+  });
+
   // Calm reveal on scroll
   if (!('IntersectionObserver' in window)) return;
   var marks = [];
@@ -160,6 +178,7 @@ def convert(body, var, val, mobile):
         b = b.replace('width: 390px;', 'width: 100%;', 1)
         b = re.sub(r' id="([\w-]+)"', r' id="m-\1"', b)
         b = re.sub(r'href="#([\w-]+)"', r'href="#m-\1"', b)
+    b = re.sub(r'<form data-signup.*?</form>', lambda m: m.group(0).replace('type="button"', 'type="submit"'), b, flags=re.S)
     if '{{' in b or '<sc-' in b:
         raise SystemExit('Unconverted template left: ' + re.search(r'.{40}(\{\{|<sc-).{40}', b, re.S).group(0))
     return b

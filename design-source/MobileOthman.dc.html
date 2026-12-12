@@ -150,10 +150,12 @@ article{overflow:hidden}
 <dt style="color: #e2c07e; font-weight: 600">Phone</dt><dd style="margin: 0"><a href="tel:+18042164106" style="color: #f6f0e3">(804) 216-4106</a></dd>
 <dt style="color: #e2c07e; font-weight: 600">Email</dt><dd style="margin: 0"><a href="mailto:othmancaferva@gmail.com" style="color: #f6f0e3">othmancaferva@gmail.com</a></dd>
 </dl>
-<form style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px">
+<form data-signup action="https://formsubmit.co/othmancaferva@gmail.com" method="POST" style="position: relative; display: flex; flex-direction: column; gap: 8px; margin-top: 4px">
 <label for="m-email" style="font-size: 14px; color: #d9cfbf">Get the official opening date</label>
-<input id="m-email" type="email" placeholder="you@email.com" style="height: 48px; border-radius: 999px; border: 1px solid #6b5a49; background: #3a2b20; color: #f6f0e3; padding: 0 18px; font: inherit; font-size: 15px">
+<input id="m-email" type="email" name="email" required autocomplete="email" placeholder="you@email.com" style="height: 48px; border-radius: 999px; border: 1px solid #6b5a49; background: #3a2b20; color: #f6f0e3; padding: 0 18px; font: inherit; font-size: 15px">
 <button type="button" style="height: 48px; border-radius: 999px; border: 1px solid #e2c07e; background: transparent; color: #e2c07e; font: inherit; font-weight: 600; cursor: pointer">Notify me</button>
+<input type="hidden" name="_subject" value="New opening-date signup from the website"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
+<p data-signup-status role="status" aria-live="polite" style="margin: 2px 0 0; min-height: 20px; font-size: 14px; color: #e2c07e"></p>
 </form>
 </section>
 
